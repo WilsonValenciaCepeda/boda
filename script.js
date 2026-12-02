@@ -141,27 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     controlAudio.iniciarEventos();
 
-    // =========================================================
-    // INTERRUPTOR TEMPORAL DE EDICIÓN:
-    // true  = entra directo a Página 2 sin tocar el sobre
-    // false = flujo normal (inicia en Página 1 con el sobre)
-    // =========================================================
-    const MODO_PRUEBA_PAGINA_2 = true;
 
-    if (MODO_PRUEBA_PAGINA_2) {
-        document.body.classList.add('modo-edicion-pagina-dos');
-        document.body.classList.remove('bloqueado');
-        const pantallaSobreInit = document.getElementById('pantalla-sobre');
-        const pantallaContenidoInit = document.getElementById('pantalla-contenido');
-        if (pantallaSobreInit) pantallaSobreInit.style.display = 'none';
-        if (pantallaContenidoInit) {
-            pantallaContenidoInit.classList.remove('oculto');
-            pantallaContenidoInit.classList.add('visible');
-        }
-        controlAudio.forzarReproduccion(true);
-    } else {
-        controlAudio.forzarReproduccion();
-    }
 
     /* =========================================================
        LÓGICA PÁGINA 1: EL SOBRE Y CONFETI
