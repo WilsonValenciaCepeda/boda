@@ -1000,3 +1000,45 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     background-color: #944b2c;
     transform: translateY(-2px);
 }
+
+
+/* =====================================================
+   TEXTOS FUERA DE TARJETAS EN NEGRILLA (para que se lean sobre el fondo)
+===================================================== */
+
+/* Portada y dedicatoria */
+.etiqueta-fecha-top,
+.frase-superior,
+.texto-camino,
+.aviso-boda,
+.nombres-pareja-inv,
+.monograma-pareja,
+.etiqueta-musica,
+
+/* Bendición de los padres */
+.texto-bendicion,
+.nombre-padre,
+.nombre-madre,
+
+/* Confirmar asistencia (el título y el texto, no el formulario) */
+#seccion-rsvp .titulo-rsvp,
+#seccion-rsvp .texto-rsvp {
+    font-weight: 700;
+    /* Halo claro muy suave alrededor de las letras para separarlas del fondo */
+    text-shadow: 0 0 8px rgba(247, 244, 239, 0.9), 0 0 3px rgba(247, 244, 239, 0.9);
+}
+
+/* Colores más oscuros en los textos pequeños para más contraste */
+.etiqueta-fecha-top,
+.etiqueta-musica {
+    color: #6b4533;
+}
+
+.frase-superior,
+.texto-camino,
+.texto-bendicion,
+.nombre-padre,
+.nombre-madre,
+#seccion-rsvp .texto-rsvp {
+    color: #2f261f;
+}
