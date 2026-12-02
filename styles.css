@@ -175,6 +175,13 @@ body.bloqueado { overflow: hidden; }
 
 .pantalla-contenido {
     background-color: #f7f4ef;
+    /* Capa clara para que se lea el texto + tu imagen de fondo */
+    background-image:
+        linear-gradient(rgba(247, 244, 239, 0.45), rgba(247, 244, 239, 0.45)),
+        url('img/fondo.png');
+    background-size: 100% 100%, 100% auto;   /* la imagen ocupa todo el ancho y mantiene su proporción */
+    background-repeat: no-repeat, repeat-y;  /* si la página es más larga que la imagen, continúa hacia abajo */
+    background-position: top center;
     min-height: 100vh;
     opacity: 0;
     transition: opacity 1.5s ease;
