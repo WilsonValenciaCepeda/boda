@@ -1,0 +1,233 @@
+/* =========================================================
+   BASE Y COMPARTIDOS
+   ========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    background-color: #dcd3c6;
+    font-family: 'Montserrat', sans-serif;
+    color: #4a3f35;
+    overflow-x: hidden;
+}
+body.bloqueado { overflow: hidden; }
+
+/* =========================================================
+   ESTILOS PÁGINA 1: EL SOBRE
+   ========================================================= */
+.bloque-pagina-uno {
+    position: relative;
+}
+
+.pantalla-sobre {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background-color: #dcd3c6;
+    background-image: linear-gradient(rgba(220,211,198,0.38), rgba(220,211,198,0.38)), url('img/fondo_inicial.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-y: auto;
+    z-index: 100;
+    transition: opacity 1.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 1.8s cubic-bezier(0.25, 0.8, 0.25, 1), filter 1.8s ease;
+}
+
+/* Confeti hacia arriba y a los lados desde el sello */
+.contenedor-confeti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 120;
+}
+
+.confeti-pieza {
+    position: absolute;
+    width: 10px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: estallarAbanico var(--duracion, 1.55s) cubic-bezier(0.14, 0.84, 0.28, 1) var(--retraso, 0s) forwards;
+}
+
+@keyframes estallarAbanico {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(0.5);
+    }
+    15% {
+        opacity: 1;
+    }
+    55% {
+        opacity: 1;
+        transform: translate(var(--dx, 140px), var(--dy, -220px)) rotate(calc(var(--rot, 540deg) * 0.55)) scale(1.05);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(var(--dx, 140px) * 1.18), calc(var(--dy, -220px) + var(--caida, 150px))) rotate(var(--rot, 540deg)) scale(0.85);
+    }
+}
+
+/* Transición al abrir */
+.contenedor-texto-superior, .contenedor-sobre, .indicacion {
+    transition: transform 1.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 1.3s ease;
+}
+
+.pantalla-sobre.abierto {
+    opacity: 0;
+    transform: scale(1.06);
+    filter: blur(7px);
+    pointer-events: none;
+}
+.pantalla-sobre.abierto .contenedor-texto-superior {
+    transform: translateY(-30px);
+    opacity: 0;
+}
+.pantalla-sobre.abierto .indicacion {
+    transform: translateY(20px);
+    opacity: 0;
+}
+
+.contenedor-texto-superior { text-align: center; margin-bottom: 20px; padding: 0 15px; }
+.subtitulo { font-size: 0.9rem; letter-spacing: 4px; font-weight: 400; }
+.nombres { font-family: 'Great Vibes', cursive; font-size: 4rem; color: #a35d38; margin: 10px 0; font-weight: 400; }
+.fecha { font-style: italic; font-size: 1.1rem; }
+
+.contenedor-sobre {
+    position: relative;
+    width: 90%; max-width: 600px;
+    display: flex; justify-content: center; align-items: center;
+}
+.imagen-sobre {
+    width: 100%; height: auto;
+    filter: drop-shadow(0 12px 20px rgba(0,0,0,0.22));
+}
+
+/* Botón sello con latido pasivo */
+.sello-abrir {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #c86d46, #9c4d2c);
+    color: #fff; border: 2px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.35), inset 0 2px 4px rgba(255,255,255,0.3);
+    animation: latidoCorazon 2.6s ease-in-out infinite;
+    transition: background-color 0.3s;
+    z-index: 5;
+}
+
+.sello-abrir:hover {
+    background: radial-gradient(circle at 30% 30%, #d47750, #8a4122);
+}
+
+.sello-abrir::before, .sello-abrir::after {
+    content: ''; position: absolute; inset: -2px; border-radius: 50%;
+    border: 2px solid rgba(178, 94, 58, 0.75);
+    pointer-events: none;
+    animation: ondaSuave 2.6s ease-out infinite;
+}
+.sello-abrir::after {
+    animation-delay: 0.45s;
+}
+
+@keyframes latidoCorazon {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    14%      { transform: translate(-50%, -50%) scale(1.11); }
+    28%      { transform: translate(-50%, -50%) scale(1); }
+    42%      { transform: translate(-50%, -50%) scale(1.08); }
+    70%      { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes ondaSuave {
+    0%   { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.85); opacity: 0; }
+}
+
+.sello-abrir.presionado {
+    animation: none;
+    transform: translate(-50%, -50%) scale(0.86);
+    transition: transform 0.25s ease;
+}
+.sello-abrir.presionado::after { display: none; }
+.sello-abrir.presionado::before {
+    animation: estallido 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes estallido {
+    0%   { transform: scale(1); opacity: 0.9; border-width: 3px; }
+    100% { transform: scale(3.5); opacity: 0; border-width: 1px; }
+}
+
+.iniciales { font-weight: 600; font-size: 1.25rem; letter-spacing: 2px; }
+.texto-abrir { font-size: 0.6rem; letter-spacing: 1.5px; margin-top: 3px; opacity: 0.9; }
+
+.indicacion {
+    margin-top: 28px; font-size: 0.9rem; font-style: italic;
+    background: rgba(255,255,255,0.65); padding: 6px 18px; border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* =========================================================
+   ESTILOS PÁGINA 2: INVITACIÓN DESPLAZABLE
+   ========================================================= */
+.bloque-pagina-dos {
+    position: relative;
+}
+
+.pantalla-contenido {
+    background-color: #faf8f5;
+    min-height: 100vh;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+.pantalla-contenido.visible { opacity: 1; }
+.oculto { display: none; }
+
+.pantalla-contenido.visible .animar-entrada {
+    animation: subirSuave 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pantalla-contenido.visible .animar-entrada:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+@keyframes subirSuave {
+    from { opacity: 0; transform: translateY(35px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.seccion { padding: 60px 20px; text-align: center; max-width: 800px; margin: 0 auto; }
+.seccion h2, .seccion h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 3rem; color: #b25e3a; margin-bottom: 20px; }
+.seccion p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 10px; }
+
+.foto-principal img { width: 100%; max-width: 500px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+
+.btn-mapa, .btn-whatsapp {
+    display: inline-block; margin-top: 20px; padding: 12px 28px;
+    background-color: #b25e3a; color: #fff; text-decoration: none;
+    border-radius: 25px; font-weight: 600; transition: background 0.3s, transform 0.2s;
+}
+.btn-mapa:hover, .btn-whatsapp:hover { background-color: #944b2c; transform: translateY(-2px); }
+
+.footer { text-align: center; padding: 40px 20px; background-color: #dcd3c6; font-family: 'Great Vibes', cursive; font-size: 1.6rem; }
+
+.revelar { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+.revelar.visible { opacity: 1; transform: translateY(0); }
+
+/* =========================================================
+   ADAPTACIÓN A CELULARES (PÁGINA 1 Y PÁGINA 2)
+   ========================================================= */
+@media (max-width: 768px) {
+    .bloque-pagina-uno .pantalla-sobre {
+        background-image: linear-gradient(rgba(220,211,198,0.45), rgba(220,211,198,0.45)), url('img/fondo_inicial.png');
+        background-position: center center;
+    }
+    .bloque-pagina-uno .nombres { font-size: 3rem; }
+    .bloque-pagina-uno .sello-abrir { width: 78px; height: 78px; }
+    .bloque-pagina-uno .indicacion { font-size: 0.82rem; }
+
+    .bloque-pagina-dos .seccion h2,
+    .bloque-pagina-dos .seccion h3 { font-size: 2.5rem; }
+}

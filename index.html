@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda - Fidel y Daniela</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bloqueado">
+
+    <!-- 🎵 AUDIO DE FONDO -->
+    <audio id="musicaFondo" loop>
+        <source src="audio/musica.mp3" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <!-- =========================================================
+         CONTENEDOR PÁGINA 1: EL SOBRE
+         ========================================================= -->
+    <div id="pagina-uno" class="bloque-pagina-uno">
+        <section id="pantalla-sobre" class="pantalla-sobre">
+            <div id="contenedor-confeti" class="contenedor-confeti" aria-hidden="true"></div>
+
+            <div class="contenedor-texto-superior">
+                <h2 class="subtitulo">NUESTRA BODA</h2>
+                <h1 class="nombres">Fidel y Daniela</h1>
+                <p class="fecha">Sábado, 12 de Diciembre de 2026</p>
+            </div>
+
+            <div class="contenedor-sobre">
+                <img src="img/carta.png" alt="Sobre de invitación" class="imagen-sobre">
+                
+                <button id="btn-abrir" class="sello-abrir" aria-label="Abrir invitación">
+                    <span class="iniciales">F&D</span>
+                    <span class="texto-abrir">ABRIR</span>
+                </button>
+            </div>
+
+            <p class="indicacion">Toca el sello para abrir la invitación</p>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         CONTENEDOR PÁGINA 2: INVITACIÓN DESPLAZABLE
+         ========================================================= -->
+    <div id="pagina-dos" class="bloque-pagina-dos">
+        <main id="pantalla-contenido" class="pantalla-contenido oculto">
+            
+            <section class="seccion bienvenida animar-entrada">
+                <h2>¡Nos Casamos!</h2>
+                <p>Con la bendición de Dios y nuestros padres, tenemos el honor de invitarte a celebrar el inicio de nuestra nueva vida juntos.</p>
+            </section>
+
+            <section class="seccion foto-principal animar-entrada">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pareja">
+            </section>
+
+            <section class="seccion detalles revelar">
+                <h3>Fecha y Lugar</h3>
+                <p><strong>Sábado 12 de Diciembre, 2026</strong></p>
+                <p>Ceremonia: 4:00 PM</p>
+                <p>Recepción: 6:00 PM</p>
+                <p>Lugar: Hacienda San José</p>
+                <a href="https://maps.google.com" target="_blank" class="btn-mapa">Ver Ubicación</a>
+            </section>
+
+            <section class="seccion vestimenta revelar">
+                <h3>Código de Vestimenta</h3>
+                <p>Formal / Etiqueta rigurosa</p>
+            </section>
+
+            <section class="seccion rsvp revelar">
+                <h3>Confirma tu Asistencia</h3>
+                <p>Por favor confirma antes del 1 de Noviembre.</p>
+                <a href="https://wa.me/TUNUMERO" target="_blank" class="btn-whatsapp">Confirmar por WhatsApp</a>
+            </section>
+
+            <footer class="footer">
+                <p>Fidel & Daniela 2026</p>
+                <p>¡Te esperamos!</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
