@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuestra Boda - Abad y Maria</title>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bloqueado">
@@ -32,7 +32,7 @@
                 <img src="img/carta.png" alt="Sobre de invitación" class="imagen-sobre">
                 
                 <button id="btn-abrir" class="sello-abrir" aria-label="Abrir invitación">
-                    <span class="iniciales">A&M</span>
+                    <span class="iniciales">A&amp;M</span>
                     <span class="texto-abrir">ABRIR</span>
                 </button>
             </div>
@@ -46,16 +46,34 @@
          ========================================================= -->
     <div id="pagina-dos" class="bloque-pagina-dos">
         <main id="pantalla-contenido" class="pantalla-contenido oculto">
-            
-            <section class="seccion bienvenida animar-entrada">
-                <h2>¡Nos Casamos!</h2>
-                <p>Con la bendición de Dios y nuestros padres, tenemos el honor de invitarte a celebrar el inicio de nuestra nueva vida juntos.</p>
+
+            <!-- PORTADA / DEDICATORIA INICIAL (ESTILO REFERENCIA) -->
+            <section class="seccion dedicatoria-pareja animar-entrada">
+                <p class="frase-superior">
+                    “EL AMOR NOS TRAJO HASTA AQUÍ Y LA VIDA NOS INVITA A SEGUIR SOÑANDO DESPIERTO.”
+                </p>
+
+                <div class="separador-estrellas" aria-hidden="true">
+                    <span class="linea-sep"></span>
+                    <span class="estrellas-sep">☆ ★ ☆</span>
+                    <span class="linea-sep"></span>
+                </div>
+
+                <p class="texto-camino">
+                    Entre tantos caminos posibles, nuestros pasos supieron encontrarse para caminar en una misma dirección. Hoy abrimos las puertas a una nueva etapa llena de sueños compartidos, risas sinceras y el deseo inmenso de elegirnos cada día de nuestras vidas.
+                </p>
+
+                <p class="aviso-boda">¡TE ESPERAMOS EN NUESTRA BODA!</p>
+
+                <h1 class="nombres-pareja-inv">Abad y Maria</h1>
+                <p class="monograma-pareja" aria-hidden="true">A <span>♥</span> M</p>
+
+                <div class="marco-pareja">
+                    <img src="img/pareja.png" alt="Abad y Maria" class="foto-pareja-inv">
+                </div>
             </section>
 
-            <section class="seccion foto-principal animar-entrada">
-                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Pareja">
-            </section>
-
+            <!-- SECCIÓN FECHA Y LUGAR -->
             <section class="seccion detalles revelar">
                 <h3>Fecha y Lugar</h3>
                 <p><strong>Sábado 12 de Diciembre, 2026</strong></p>
@@ -65,19 +83,22 @@
                 <a href="https://maps.google.com" target="_blank" class="btn-mapa">Ver Ubicación</a>
             </section>
 
+            <!-- SECCIÓN CÓDIGO DE VESTIMENTA -->
             <section class="seccion vestimenta revelar">
                 <h3>Código de Vestimenta</h3>
                 <p>Formal / Etiqueta rigurosa</p>
             </section>
 
+            <!-- SECCIÓN RSVP -->
             <section class="seccion rsvp revelar">
                 <h3>Confirma tu Asistencia</h3>
                 <p>Por favor confirma antes del 1 de Noviembre.</p>
                 <a href="https://wa.me/TUNUMERO" target="_blank" class="btn-whatsapp">Confirmar por WhatsApp</a>
             </section>
 
+            <!-- PIE DE PÁGINA -->
             <footer class="footer">
-                <p>Abad & Maria 2026</p>
+                <p>Abad &amp; Maria 2026</p>
                 <p>¡Te esperamos!</p>
             </footer>
 
