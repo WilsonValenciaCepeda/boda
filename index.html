@@ -210,7 +210,7 @@
                 </div>
             </section>
 
-                        <!-- SEPARADOR ENTRE DÍA 1 Y DÍA 2 -->
+            <!-- SEPARADOR ENTRE DÍA 1 Y DÍA 2 -->
             <div class="separador-entre-secciones" aria-hidden="true">
                 <span class="linea-sep"></span>
                 <span class="estrellas-sep">☆ ★ ☆</span>
@@ -298,10 +298,41 @@
                 </div>
             </section>
 
-            <section class="seccion rsvp revelar">
-                <h3>Confirma tu Asistencia</h3>
-                <p>Por favor confirma antes del 1 de Noviembre.</p>
-                <a href="https://wa.me/TUNUMERO" target="_blank" class="btn-whatsapp">Confirmar por WhatsApp</a>
+            <!-- SECCIÓN RSVP (CONFIRMAR ASISTENCIA) -->
+            <section class="seccion rsvp revelar" id="seccion-rsvp">
+                
+                <!-- Icono de Teléfono -->
+                <div class="icono-rsvp">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="#b25e3a">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                </div>
+
+                <h3 class="titulo-rsvp">Confirmar Asistencia</h3>
+                <p class="texto-rsvp">Verte ahí es muy valioso para nosotros, por eso te pedimos confirmar tu asistencia ingresando tu nombre y cuántas personas te acompañarán:</p>
+
+                <div class="formulario-rsvp">
+                    <!-- Campo de Nombre -->
+                    <input type="text" id="nombre-invitado" class="input-rsvp" placeholder="Escribe tu Nombre y Apellido" required>
+
+                    <!-- Selector de Personas -->
+                    <div class="select-wrapper">
+                        <select id="cantidad-personas" class="input-rsvp select-rsvp">
+                            <option value="" disabled selected>¿Cuántas personas asistirán? (Máx. 2)</option>
+                            <option value="Solo yo (1 persona)">Solo yo (1 persona)</option>
+                            <option value="Yo y mi acompañante (2 personas)">Yo y mi acompañante (2 personas)</option>
+                        </select>
+                        <!-- Flechita del selector -->
+                        <svg class="flecha-select" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#b25e3a" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </div>
+
+                    <!-- Botón de WhatsApp (No es un <a> porque el JS armará el enlace) -->
+                    <button id="btn-confirmar-wa" class="btn-whatsapp">
+                        Confirmar por WhatsApp
+                    </button>
+                </div>
             </section>
 
             <footer class="footer">
