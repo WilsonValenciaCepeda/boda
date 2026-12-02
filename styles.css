@@ -28,7 +28,8 @@ body.bloqueado { overflow: hidden; }
     background-repeat: no-repeat;
     overflow-y: auto;
     z-index: 100;
-    transition: opacity 1.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 1.8s cubic-bezier(0.25, 0.8, 0.25, 1), filter 1.8s ease;
+    will-change: opacity, transform;
+    transition: opacity 1.6s cubic-bezier(0.25, 0.8, 0.25, 1), transform 1.6s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 /* Confeti hacia arriba y a los lados desde el sello */
@@ -75,8 +76,7 @@ body.bloqueado { overflow: hidden; }
 
 .pantalla-sobre.abierto {
     opacity: 0;
-    transform: scale(1.06);
-    filter: blur(7px);
+    transform: scale(1.04) translateZ(0);
     pointer-events: none;
 }
 .pantalla-sobre.abierto .contenedor-texto-superior {
@@ -151,14 +151,10 @@ body.bloqueado { overflow: hidden; }
     transform: translate(-50%, -50%) scale(0.86);
     transition: transform 0.25s ease;
 }
-.sello-abrir.presionado::after { display: none; }
-.sello-abrir.presionado::before {
-    animation: estallido 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes estallido {
-    0%   { transform: scale(1); opacity: 0.9; border-width: 3px; }
-    100% { transform: scale(3.5); opacity: 0; border-width: 1px; }
+.sello-abrir.presionado::before,
+.sello-abrir.presionado::after {
+    animation: none;
+    opacity: 0;
 }
 
 .iniciales { font-weight: 600; font-size: 1.25rem; letter-spacing: 2px; }
@@ -223,6 +219,13 @@ body.bloqueado { overflow: hidden; }
     .bloque-pagina-uno .pantalla-sobre {
         background-image: linear-gradient(rgba(220,211,198,0.45), rgba(220,211,198,0.45)), url('img/fondo_inicial.png');
         background-position: center center;
+    }
+    .bloque-pagina-uno .sello-abrir::before,
+    .bloque-pagina-uno .sello-abrir::after {
+        display: none;
+    }
+    .bloque-pagina-uno .imagen-sobre {
+        filter: drop-shadow(0 6px 10px rgba(0,0,0,0.16));
     }
     .bloque-pagina-uno .nombres { font-size: 3rem; }
     .bloque-pagina-uno .sello-abrir { width: 78px; height: 78px; }
