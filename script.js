@@ -1,5 +1,147 @@
 document.addEventListener('DOMContentLoaded', () => {
     const musica = document.getElementById('musicaFondo');
+    const btnAudioCentral = document.getElementById('btn-audio-central');
+    const btnAudioFlotante = document.getElementById('btn-audio-flotante');
+
+    let usuarioPausoManualmente = false;
+
+    const controlAudio = {
+        actualizarIconos(estaSonando) {
+            if (btnAudioCentral) {
+                const iconoPlay = btnAudioCentral.querySelector('.icono-play');
+                const iconoPausa = btnAudioCentral.querySelector('.icono-pausa');
+                if (iconoPlay && iconoPausa) {
+                    iconoPlay.classList.toggle('oculto-icono', estaSonando);
+                    iconoPausa.classList.toggle('oculto-icono', !estaSonando);
+                }
+            }
+
+            if (btnAudioFlotante) {
+                const iconoNota = btnAudioFlotante.querySelector('.icono-nota');
+                const iconoNotaPausa = btnAudioFlotante.querySelector('.icono-nota-pausa');
+                if (iconoNota && iconoNotaPausa) {
+                    iconoNota.classList.toggle('oculto-icono', !estaSonando);
+                    iconoNotaPausa.classList.toggle('oculto-icono', estaSonando);
+                }
+                btnAudioFlotante.classList.toggle('sonando', estaSonando);
+            }
+        },
+
+        forzarReproduccion(forzarIgnorandoPausa = false) {
+            if (!musica) return;
+            if (usuarioPausoManualmente && !forzarIgnorandoPausa) return;
+
+            musica.loop = true;
+            musica.autoplay = true;
+
+            const intento = musica.play();
+            if (intento !== undefined) {
+                intento
+                    .then(() => {
+                        usuarioPausoManualmente = false;
+                        this.actualizarIconos(true);
+                        this.limpiarListenersDesbloqueo();
+                    })
+                    .catch(() => {
+                        this.actualizarIconos(!musica.paused);
+                        this.registrarDesbloqueoInmediato();
+                    });
+            }
+        },
+
+        desbloquearAlInteractuar: null,
+
+        registrarDesbloqueoInmediato() {
+            if (this.desbloquearAlInteractuar) return;
+
+            this.desbloquearAlInteractuar = () => {
+                if (usuarioPausoManualmente) return;
+                if (musica && musica.paused) {
+                    musica.play()
+                        .then(() => {
+                            this.actualizarIconos(true);
+                            this.limpiarListenersDesbloqueo();
+                        })
+                        .catch(() => {});
+                }
+            };
+
+            window.addEventListener('pointerdown', this.desbloquearAlInteractuar, { passive: true });
+            window.addEventListener('touchstart', this.desbloquearAlInteractuar, { passive: true });
+            window.addEventListener('click', this.desbloquearAlInteractuar, { passive: true });
+            window.addEventListener('keydown', this.desbloquearAlInteractuar, { passive: true });
+            window.addEventListener('wheel', this.desbloquearAlInteractuar, { passive: true });
+            window.addEventListener('scroll', this.desbloquearAlInteractuar, { passive: true });
+        },
+
+        limpiarListenersDesbloqueo() {
+            if (!this.desbloquearAlInteractuar) return;
+            window.removeEventListener('pointerdown', this.desbloquearAlInteractuar);
+            window.removeEventListener('touchstart', this.desbloquearAlInteractuar);
+            window.removeEventListener('click', this.desbloquearAlInteractuar);
+            window.removeEventListener('keydown', this.desbloquearAlInteractuar);
+            window.removeEventListener('wheel', this.desbloquearAlInteractuar);
+            window.removeEventListener('scroll', this.desbloquearAlInteractuar);
+            this.desbloquearAlInteractuar = null;
+        },
+
+        alternar() {
+            if (!musica) return;
+            if (musica.paused) {
+                usuarioPausoManualmente = false;
+                this.forzarReproduccion(true);
+            } else {
+                usuarioPausoManualmente = true;
+                musica.pause();
+                this.actualizarIconos(false);
+            }
+        },
+
+        iniciarEventos() {
+            if (btnAudioCentral) {
+                btnAudioCentral.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.alternar();
+                });
+            }
+            if (btnAudioFlotante) {
+                btnAudioFlotante.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.alternar();
+                });
+            }
+            if (musica) {
+                musica.addEventListener('ended', () => {
+                    musica.currentTime = 0;
+                    if (!usuarioPausoManualmente) {
+                        musica.play().catch(() => {});
+                    }
+                });
+                musica.addEventListener('play', () => {
+                    this.actualizarIconos(true);
+                    this.limpiarListenersDesbloqueo();
+                });
+                musica.addEventListener('pause', () => {
+                    this.actualizarIconos(false);
+                });
+                musica.addEventListener('canplay', () => {
+                    if (!usuarioPausoManualmente && musica.paused) {
+                        this.forzarReproduccion();
+                    }
+                });
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' && !usuarioPausoManualmente && musica && musica.paused) {
+                    this.forzarReproduccion();
+                }
+            });
+        }
+    };
+
+    controlAudio.iniciarEventos();
+
+
 
     /* =========================================================
        LÓGICA PÁGINA 1: EL SOBRE Y CONFETI
@@ -84,9 +226,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!this.btnAbrir || !this.pantallaSobre) return;
 
             this.btnAbrir.disabled = true;
-            if (musica) {
-                musica.play().catch(error => console.log("Audio bloqueado por el navegador:", error));
-            }
+            usuarioPausoManualmente = false;
+            controlAudio.forzarReproduccion(true);
 
             this.btnAbrir.classList.add('presionado');
             this.lanzarConfeti();
@@ -120,6 +261,8 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(() => {
                 this.pantallaContenido.classList.add('visible');
             });
+
+            controlAudio.forzarReproduccion();
         },
 
         iniciarObservadorScroll() {
@@ -136,7 +279,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Conexión entre Página 1 y Página 2
     if (paginaUno.btnAbrir) {
         paginaUno.btnAbrir.addEventListener('click', () => {
             paginaUno.abrirSobre(() => {
