@@ -681,7 +681,7 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
 }
 
 /* =====================================
-   TARJETA LARGA DÍA 1
+   TARJETA LARGA DÍA 1 Y 2
 ===================================== */
 .dia-evento-seccion {
     padding: 40px 20px;
@@ -700,7 +700,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     gap: 25px;
 }
 
-/* El encabezado ahora está dentro de la tarjeta */
 .encabezado-tarjeta-dia {
     text-align: center;
     padding-bottom: 20px;
@@ -724,7 +723,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     color: #7a6a60;
 }
 
-/* Contenedor de las sub-tarjetas */
 .contenedor-sub-tarjetas {
     display: flex;
     flex-direction: column;
@@ -793,29 +791,28 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     font-style: italic;
 }
 
-/* Pantallas grandes: Sub-tarjetas lado a lado */
 @media (min-width: 768px) {
     .contenedor-sub-tarjetas {
         flex-direction: row;
         gap: 20px;
     }
+    .dia-evento-seccion:last-of-type .tarjeta-evento {
+        max-width: 380px;
+        margin: 0 auto;
+    }
 }
 
 /* =====================================
-   AJUSTE DE SEPARACIÓN (AGREGADO)
+   AJUSTE DE SEPARACIÓN
 ===================================== */
-
-/* 1. Quitamos el margen inferior que alejaba la cuenta regresiva */
 .cuenta-regresiva {
     margin-bottom: 0px !important; 
 }
 
-/* 2. Reducimos el espacio superior de la tarjeta del Día 1 */
 .dia-evento-seccion {
     padding-top: 10px !important;
 }
 
-/* 3. Estilo para el separador de estrellitas entre secciones */
 .separador-entre-secciones {
     display: flex;
     align-items: center;
@@ -825,9 +822,174 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     margin: 20px auto 20px auto;
 }
 
-.dia-evento-seccion:last-of-type .tarjeta-evento {
-    max-width: 380px;
+/* =====================================
+   TARJETA DE PADRINOS
+===================================== */
+.padrinos-seccion {
+    padding: 40px 20px;
+    max-width: 800px;
     margin: 0 auto;
 }
 
+.tarjeta-padrinos {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e4d4ca;
+    text-align: center;
+}
 
+.titulo-seccion-padrinos {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #b25e3a;
+    margin-bottom: 35px;
+    font-weight: 400;
+}
+
+.grupo-padrinos {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px dashed #e4d4ca;
+}
+
+.grupo-padrinos:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.subtitulo-padrinos {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: #9c6b53;
+    margin-bottom: 12px;
+    font-weight: 400;
+}
+
+.grupo-padrinos p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.05rem;
+    color: #4a3f35;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .tarjeta-padrinos {
+        padding: 30px 20px;
+    }
+    .titulo-seccion-padrinos {
+        font-size: 2.5rem;
+    }
+    .subtitulo-padrinos {
+        font-size: 1.6rem;
+    }
+    .grupo-padrinos p {
+        font-size: 0.95rem;
+    }
+}
+
+/* =====================================
+   SECCIÓN RSVP (CONFIRMAR ASISTENCIA)
+===================================== */
+#seccion-rsvp {
+    padding: 60px 20px;
+}
+
+.icono-rsvp {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.titulo-rsvp {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: #b25e3a;
+    margin-bottom: 15px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.texto-rsvp {
+    font-family: 'Georgia', serif;
+    font-size: 1.1rem;
+    color: #5c5248;
+    max-width: 500px;
+    margin: 0 auto 35px auto;
+    line-height: 1.6;
+}
+
+.formulario-rsvp {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.input-rsvp {
+    width: 100%;
+    padding: 18px 20px;
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    color: #4a3f35;
+    background-color: #ffffff;
+    border: 1px solid #d4c5b2;
+    border-radius: 12px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    appearance: none; 
+}
+
+.input-rsvp::placeholder {
+    color: #a89a8e;
+    font-style: italic;
+}
+
+.input-rsvp:focus {
+    border-color: #b25e3a;
+    box-shadow: 0 0 0 3px rgba(178, 94, 58, 0.1);
+}
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-rsvp {
+    cursor: pointer;
+    color: #5c5248;
+}
+
+.flecha-select {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none; 
+}
+
+.btn-whatsapp {
+    margin-top: 10px;
+    width: 100%;
+    padding: 16px;
+    background-color: #b25e3a;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #944b2c;
+    transform: translateY(-2px);
+}
