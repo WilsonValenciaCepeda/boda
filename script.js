@@ -141,7 +141,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     controlAudio.iniciarEventos();
 
+    // =========================================================
+    // INTERRUPTOR TEMPORAL DE EDICIÓN:
+    // true  = entra directo a Página 2 sin tocar el sobre
+    // false = flujo normal (inicia en Página 1 con el sobre)
+    // =========================================================
+    const MODO_PRUEBA_PAGINA_2 = true;
 
+    if (MODO_PRUEBA_PAGINA_2) {
+        document.body.classList.add('modo-edicion-pagina-dos');
+        document.body.classList.remove('bloqueado');
+        const pantallaSobreInit = document.getElementById('pantalla-sobre');
+        const pantallaContenidoInit = document.getElementById('pantalla-contenido');
+        if (pantallaSobreInit) pantallaSobreInit.style.display = 'none';
+        if (pantallaContenidoInit) {
+            pantallaContenidoInit.classList.remove('oculto');
+            pantallaContenidoInit.classList.add('visible');
+        }
+        controlAudio.forzarReproduccion(true);
+    } else {
+        controlAudio.forzarReproduccion();
+    }
 
     /* =========================================================
        LÓGICA PÁGINA 1: EL SOBRE Y CONFETI
@@ -338,3 +358,37 @@ function iniciarCuentaRegresiva() {
 iniciarCuentaRegresiva();
 
 
+/* =====================================
+   LÓGICA PARA CONFIRMAR POR WHATSAPP
+===================================== */
+document.addEventListener('DOMContentLoaded', () => {
+    const btnConfirmar = document.getElementById('btn-confirmar-wa');
+    const inputNombre = document.getElementById('nombre-invitado');
+    const selectPersonas = document.getElementById('cantidad-personas');
+
+    if (btnConfirmar) {
+        btnConfirmar.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            // 1. Obtener los valores
+            const nombre = inputNombre.value.trim();
+            const personas = selectPersonas.value;
+
+            // 2. Validar que no estén vacíos
+            if (nombre === "" || personas === "") {
+                alert("Por favor, escribe tu nombre y selecciona cuántas personas asistirán.");
+                return;
+            }
+
+            // 3. Armar el mensaje (con negritas y saltos de línea)
+            const mensaje = `Hola Abad y Maria, Soy *${nombre}*. Muchas gracias por la invitacion, con mucha alegria confirmo mi asistencia a su boda este 12 de diciembre.\nAsistiremos ${personas}. Nos vemos ahi!`;
+
+            // 4. Tu número (con código de país, ej. 591 para Bolivia)
+            const telefono = "59171819046"; 
+
+            // 5. Crear enlace y abrir
+            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        });
+    }
+});
