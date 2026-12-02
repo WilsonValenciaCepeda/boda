@@ -63,15 +63,19 @@ document.addEventListener('DOMContentLoaded', () => {
         lanzarConfeti() {
             if (!this.contenedorConfeti || !this.btnAbrir) return;
 
+            const esMovil = window.innerWidth <= 768;
+            const totalPrimeraRafaga = esMovil ? 42 : 105;
+            const totalSegundaRafaga = esMovil ? 18 : 45;
+
             const rect = this.btnAbrir.getBoundingClientRect();
             const origenX = rect.left + rect.width / 2;
             const origenY = rect.top + rect.height / 2;
 
-            for (let i = 0; i < 105; i++) {
+            for (let i = 0; i < totalPrimeraRafaga; i++) {
                 this.crearPiezaConfeti(origenX, origenY, i, 0);
             }
 
-            for (let j = 0; j < 45; j++) {
+            for (let j = 0; j < totalSegundaRafaga; j++) {
                 this.crearPiezaConfeti(origenX, origenY, j + 2, 0.14);
             }
         },
