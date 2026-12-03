@@ -141,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     controlAudio.iniciarEventos();
 
-
     const paginaUno = {
         btnAbrir: document.getElementById('btn-abrir'),
         pantallaSobre: document.getElementById('pantalla-sobre'),
@@ -347,6 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const mensaje = `Hola Abad y Maria, Soy *${nombre}*. Muchas gracias por la invitacion, con mucha alegria confirmo mi asistencia a su boda este 12 de diciembre.\nAsistiremos ${personas}. Nos vemos ahi!`;
 
             const telefono = "59172393051"; 
+            
 
             const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
             window.open(url, '_blank');
