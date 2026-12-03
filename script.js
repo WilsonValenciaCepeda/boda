@@ -141,28 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     controlAudio.iniciarEventos();
 
-    /*------------------------------------------------------------------------------------
-      MODO PRUEBA: true  = entra directo a la página 2 (sin sobre), para editar
-                   false = flujo normal (empieza con el sobre)
-      ¡Ponlo en false antes de publicar la invitación!
-    ------------------------------------------------------------------------------------*/
-    const MODO_PRUEBA_PAGINA_2 = true;
-
-    if (MODO_PRUEBA_PAGINA_2) {
-        document.body.classList.add('modo-edicion-pagina-dos');
-        document.body.classList.remove('bloqueado');
-        const pantallaSobreInit = document.getElementById('pantalla-sobre');
-        const pantallaContenidoInit = document.getElementById('pantalla-contenido');
-        if (pantallaSobreInit) pantallaSobreInit.style.display = 'none';
-        if (pantallaContenidoInit) {
-            pantallaContenidoInit.classList.remove('oculto');
-            pantallaContenidoInit.classList.add('visible');
-        }
-        controlAudio.forzarReproduccion(true);
-    } else {
-        controlAudio.forzarReproduccion();
-    }
-    /*-------------------------------------------------------------------------------------*/
 
     const paginaUno = {
         btnAbrir: document.getElementById('btn-abrir'),
