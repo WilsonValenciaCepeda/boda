@@ -335,7 +335,9 @@ body.modo-edicion-pagina-dos .pantalla-sobre { display: none; }
     cursor: pointer; letter-spacing: 1px; transition: background-color 0.3s ease, transform 0.2s ease;
 }
 .btn-whatsapp:hover { background-color: #944b2c; transform: translateY(-2px); }
+
 .formulario-rsvp .btn-whatsapp + .btn-whatsapp { margin-top: 0; }
+.btn-whatsapp[hidden] { display: none; }
 
 .etiqueta-fecha-top, .frase-superior, .texto-camino, .aviso-boda, .nombres-pareja-inv,
 .monograma-pareja, .etiqueta-musica, .texto-bendicion, .nombre-padre, .nombre-madre,
@@ -407,7 +409,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre { display: none; }
     }
 }
 
-/* Arreglo: evita que se corten los adornos de la letra cursiva con el efecto dorado */
 .titulo-dia, .titulo-seccion-padrinos { line-height: 1.35; padding: 0.12em 0.3em; overflow: visible; }
 
 .subtitulo-dia { color: #6f6058; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85); }
@@ -470,4 +471,57 @@ body.modo-edicion-pagina-dos .pantalla-sobre { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .tarjeta-dia-larga::after, .tarjeta-padrinos::after, .titulo-dia, .titulo-seccion-padrinos { animation: none; }
+}
+
+@media (max-width: 768px) {
+    .tarjeta-dia-larga::before,
+    .tarjeta-padrinos::before,
+    .tarjeta-evento::before { display: none; }
+
+    .tarjeta-dia-larga,
+    .tarjeta-padrinos {
+        background:
+            radial-gradient(circle at 26px 26px, transparent 12px, rgba(207,168,78,.45) 12.5px, rgba(207,168,78,.45) 13.5px, transparent 14px),
+            radial-gradient(circle at calc(100% - 26px) 26px, transparent 12px, rgba(207,168,78,.45) 12.5px, rgba(207,168,78,.45) 13.5px, transparent 14px),
+            radial-gradient(circle at 26px calc(100% - 26px), transparent 12px, rgba(207,168,78,.45) 12.5px, rgba(207,168,78,.45) 13.5px, transparent 14px),
+            radial-gradient(circle at calc(100% - 26px) calc(100% - 26px), transparent 12px, rgba(207,168,78,.45) 12.5px, rgba(207,168,78,.45) 13.5px, transparent 14px),
+            radial-gradient(90% 50% at 50% 0%, rgba(255,240,200,.55) 0%, rgba(255,240,200,0) 70%),
+            linear-gradient(165deg, var(--papel-crisp) 0%, var(--papel-claro) 50%, var(--papel) 100%);
+        box-shadow: 0 12px 24px -16px rgba(99,71,41,.5);
+    }
+
+    .tarjeta-dia-larga::after,
+    .tarjeta-padrinos::after {
+        background: none;
+        -webkit-mask: none;
+        mask: none;
+        padding: 0;
+        border: 1px solid rgba(207,168,78,.65);
+        animation: none;
+        opacity: 1;
+    }
+
+    .titulo-dia,
+    .titulo-seccion-padrinos {
+        animation: none;
+        filter: none;
+        background-size: 100% 100%;
+    }
+
+    .etiqueta-fecha-top, .frase-superior, .texto-camino, .aviso-boda, .nombres-pareja-inv,
+    .monograma-pareja, .etiqueta-musica, .texto-bendicion, .nombre-padre, .nombre-madre,
+    #seccion-rsvp .titulo-rsvp, #seccion-rsvp .texto-rsvp {
+        text-shadow: 0 0 4px rgba(247,244,239,.95);
+    }
+    .titulo-evento, .subtitulo-dia, .subtitulo-padrinos { text-shadow: none; }
+
+    .tarjeta-evento,
+    .tarjeta-evento:hover {
+        box-shadow: 0 6px 14px -10px rgba(110,80,48,.55);
+        transform: none;
+    }
+    .icono-tarjeta { box-shadow: 0 0 0 4px rgba(207,168,78,.14); }
+
+    .marco-pareja { box-shadow: 0 0 18px 4px rgba(25,19,15,.45); }
+    .btn-audio-flotante.sonando { animation: none; }
 }
