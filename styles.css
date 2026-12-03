@@ -1,6 +1,3 @@
-/* =========================================================
-   BASE Y COMPARTIDOS
-   ========================================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -11,9 +8,6 @@ body {
 }
 body.bloqueado { overflow: hidden; }
 
-/* =========================================================
-   ESTILOS PÁGINA 1: EL SOBRE
-   ========================================================= */
 .bloque-pagina-uno {
     position: relative;
 }
@@ -32,7 +26,6 @@ body.bloqueado { overflow: hidden; }
     transition: opacity 1.6s cubic-bezier(0.25, 0.8, 0.25, 1), transform 1.6s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Confeti hacia arriba y a los lados desde el sello */
 .contenedor-confeti {
     position: fixed;
     inset: 0;
@@ -69,7 +62,6 @@ body.bloqueado { overflow: hidden; }
     }
 }
 
-/* Transición al abrir */
 .contenedor-texto-superior, .contenedor-sobre, .indicacion {
     transition: transform 1.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 1.3s ease;
 }
@@ -103,7 +95,6 @@ body.bloqueado { overflow: hidden; }
     filter: drop-shadow(0 12px 20px rgba(0,0,0,0.22));
 }
 
-/* Botón sello con latido pasivo */
 .sello-abrir {
     position: absolute;
     top: 50%; left: 50%;
@@ -166,21 +157,17 @@ body.bloqueado { overflow: hidden; }
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-/* =========================================================
-   ESTILOS PÁGINA 2: INVITACIÓN DESPLAZABLE
-   ========================================================= */
 .bloque-pagina-dos {
     position: relative;
 }
 
 .pantalla-contenido {
     background-color: #f7f4ef;
-    /* Capa clara para que se lea el texto + tu imagen de fondo */
     background-image:
         linear-gradient(rgba(247, 244, 239, 0.45), rgba(247, 244, 239, 0.45)),
         url('img/fondo.png');
-    background-size: 100% 100%, 100% auto;   /* la imagen ocupa todo el ancho y mantiene su proporción */
-    background-repeat: no-repeat, repeat-y;  /* si la página es más larga que la imagen, continúa hacia abajo */
+    background-size: 100% 100%, 100% auto;   
+    background-repeat: no-repeat, repeat-y;  
     background-position: top center;
     min-height: 100vh;
     opacity: 0;
@@ -202,7 +189,6 @@ body.bloqueado { overflow: hidden; }
 .seccion h2, .seccion h3 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 3rem; color: #b25e3a; margin-bottom: 20px; }
 .seccion p { font-size: 1.05rem; line-height: 1.65; margin-bottom: 10px; }
 
-/* Bloque inicial de dedicatoria, nombres y foto de pareja */
 .dedicatoria-pareja {
     padding-top: 38px;
     padding-bottom: 24px;
@@ -302,7 +288,6 @@ body.bloqueado { overflow: hidden; }
     margin: 0 4px;
 }
 
-/* Foto con sombreado exterior oscuro en los 4 lados */
 .marco-pareja {
     width: 100%;
     max-width: 600px;
@@ -320,9 +305,6 @@ body.bloqueado { overflow: hidden; }
 }
 
 
-/* =========================================================
-   REPRODUCTOR DE MÚSICA (CENTRAL Y FLOTANTE)
-   ========================================================= */
 
 .reproductor-musica {
     display: flex;
@@ -332,7 +314,6 @@ body.bloqueado { overflow: hidden; }
     margin-bottom: 18px;
 }
 
-/* Separador decorativo */
 .separador-musica {
     display: flex;
     align-items: center;
@@ -343,7 +324,6 @@ body.bloqueado { overflow: hidden; }
     margin: 0 auto 10px;
 }
 
-/* Texto NUESTRA MÚSICA */
 .etiqueta-musica {
     color: #9c6b53;
     font-size: 0.75rem;
@@ -395,7 +375,6 @@ body.bloqueado { overflow: hidden; }
     display: none;
 }
 
-/* Botón flotante en la esquina inferior derecha */
 .btn-audio-flotante {
     position: fixed;
     right: 22px;
@@ -445,9 +424,6 @@ body.bloqueado { overflow: hidden; }
 .revelar { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
 .revelar.visible { opacity: 1; transform: translateY(0); }
 
-/* =========================================================
-   ADAPTACIÓN A CELULARES (PÁGINA 1 Y PÁGINA 2)
-   ========================================================= */
 @media (max-width: 768px) {
     .bloque-pagina-uno .pantalla-sobre {
         background-image: linear-gradient(rgba(220,211,198,0.45), rgba(220,211,198,0.45)), url('img/fondo_inicial.png');
@@ -489,20 +465,17 @@ body.bloqueado { overflow: hidden; }
     .bloque-pagina-dos .seccion h3 { font-size: 2.5rem; }
 }
 
-/* Modo temporal para iniciar directo en Página 2 mientras editas */
 body.modo-edicion-pagina-dos .pantalla-sobre {
     display: none;
 }
 
 
-/* SECCIÓN BENDICIÓN DE LOS PADRES */
 .bendicion-padres {
     text-align: center;
     padding: 35px 20px 45px;
     color: #514b43;
 }
 
-/* Texto superior */
 .texto-bendicion {
     font-family: Georgia, serif;
     font-size: 1.35rem;
@@ -510,21 +483,18 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     margin-bottom: 42px;
 }
 
-/* Grupo de nombres */
 .grupo-padres {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-/* Cruz */
 .simbolo-cruz {
     font-size: 24px;
     color: #a8755d;
     margin-bottom: 12px;
 }
 
-/* Nombres */
 .nombre-padre,
 .nombre-madre {
     font-family: Georgia, serif;
@@ -534,7 +504,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     line-height: 1.4;
 }
 
-/* Línea sencilla entre los nombres */
 .separador-padres {
     width: 150px;
     height: 1px;
@@ -543,7 +512,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     border: none;
 }
 
-/* Adaptación para celulares */
 @media (max-width: 768px) {
     .bendicion-padres {
         padding: 30px 15px 40px;
@@ -560,9 +528,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     }
 }
 
-/* =====================================
-   CUENTA REGRESIVA
-===================================== */
 
 .cuenta-regresiva {
     width: 100%;
@@ -656,7 +621,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     margin: 10px 0 0;
 }
 
-/* Adaptación para celulares */
 @media (max-width: 480px) {
 
     .cuenta-regresiva {
@@ -687,9 +651,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     }
 }
 
-/* =====================================
-   TARJETA LARGA DÍA 1 Y 2
-===================================== */
 .dia-evento-seccion {
     padding: 40px 20px;
     max-width: 900px;
@@ -809,9 +770,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     }
 }
 
-/* =====================================
-   AJUSTE DE SEPARACIÓN
-===================================== */
 .cuenta-regresiva {
     margin-bottom: 0px !important; 
 }
@@ -829,9 +787,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     margin: 20px auto 20px auto;
 }
 
-/* =====================================
-   TARJETA DE PADRINOS
-===================================== */
 .padrinos-seccion {
     padding: 40px 20px;
     max-width: 800px;
@@ -898,9 +853,6 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
     }
 }
 
-/* =====================================
-   SECCIÓN RSVP (CONFIRMAR ASISTENCIA)
-===================================== */
 #seccion-rsvp {
     padding: 60px 20px;
 }
@@ -1002,11 +954,7 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
 }
 
 
-/* =====================================================
-   TEXTOS FUERA DE TARJETAS EN NEGRILLA (para que se lean sobre el fondo)
-===================================================== */
 
-/* Portada y dedicatoria */
 .etiqueta-fecha-top,
 .frase-superior,
 .texto-camino,
@@ -1015,20 +963,16 @@ body.modo-edicion-pagina-dos .pantalla-sobre {
 .monograma-pareja,
 .etiqueta-musica,
 
-/* Bendición de los padres */
 .texto-bendicion,
 .nombre-padre,
 .nombre-madre,
 
-/* Confirmar asistencia (el título y el texto, no el formulario) */
 #seccion-rsvp .titulo-rsvp,
 #seccion-rsvp .texto-rsvp {
     font-weight: 700;
-    /* Halo claro muy suave alrededor de las letras para separarlas del fondo */
     text-shadow: 0 0 8px rgba(247, 244, 239, 0.9), 0 0 3px rgba(247, 244, 239, 0.9);
 }
 
-/* Colores más oscuros en los textos pequeños para más contraste */
 .etiqueta-fecha-top,
 .etiqueta-musica {
     color: #6b4533;
