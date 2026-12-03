@@ -293,7 +293,7 @@ body.modo-edicion-pagina-dos .pantalla-sobre { display: none; }
 .dia-evento-seccion { padding-top: 10px !important; }
 .separador-entre-secciones { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 300px; margin: 20px auto 20px auto; }
 
-.padrinos-seccion { padding: 40px 20px; max-width: 800px; margin: 0 auto; }
+.padrinos-seccion { padding: 40px 20px 10px; max-width: 800px; margin: 0 auto; }
 .tarjeta-padrinos {
     background-color: #ffffff; border-radius: 20px; padding: 40px 30px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); border: 1px solid #e4d4ca; text-align: center;
@@ -311,7 +311,7 @@ body.modo-edicion-pagina-dos .pantalla-sobre { display: none; }
     .grupo-padrinos p { font-size: 0.95rem; }
 }
 
-#seccion-rsvp { padding: 60px 20px; }
+#seccion-rsvp { padding: 15px 20px 60px; }
 .icono-rsvp { margin-bottom: 15px; display: flex; justify-content: center; }
 .titulo-rsvp { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: #b25e3a; margin-bottom: 15px; font-weight: 400; line-height: 1; }
 .texto-rsvp { font-family: 'Georgia', serif; font-size: 1.1rem; color: #5c5248; max-width: 500px; margin: 0 auto 35px auto; line-height: 1.6; }
