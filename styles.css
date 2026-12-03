@@ -525,3 +525,19 @@ body.modo-edicion-pagina-dos .pantalla-sobre { display: none; }
     .marco-pareja { box-shadow: 0 0 18px 4px rgba(25,19,15,.45); }
     .btn-audio-flotante.sonando { animation: none; }
 }
+
+@media (max-width: 768px) {
+    .pantalla-contenido { opacity: 1; transition: none; }
+    .pantalla-contenido.visible .animar-entrada { animation: none; }
+
+    .pantalla-sobre { transition: opacity 1s ease; will-change: auto; }
+    .pantalla-sobre.abierto { transform: none; }
+    .contenedor-texto-superior, .contenedor-sobre, .indicacion { transition: opacity .8s ease, transform .8s ease; }
+    .imagen-sobre { filter: none; }
+    .confeti-pieza { will-change: auto; }
+
+    .marco-pareja { box-shadow: 0 8px 18px -6px rgba(25,19,15,.5); }
+
+    .revelar { transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .tarjeta-dia-larga, .tarjeta-padrinos { isolation: auto; }
+}
