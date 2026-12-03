@@ -9,15 +9,11 @@
 </head>
 <body class="bloqueado">
 
-<!-- 🎵 AUDIO DE FONDO (Autoplay + Bucle infinito) -->
     <audio id="musicaFondo" autoplay loop preload="auto" playsinline>
         <source src="audio/musica.mp3" type="audio/mpeg">
         Tu navegador no soporta audio.
     </audio>
 
-    <!-- =========================================================
-         CONTENEDOR PÁGINA 1: EL SOBRE
-         ========================================================= -->
     <div id="pagina-uno" class="bloque-pagina-uno">
         <section id="pantalla-sobre" class="pantalla-sobre">
             <div id="contenedor-confeti" class="contenedor-confeti" aria-hidden="true"></div>
@@ -41,13 +37,9 @@
         </section>
     </div>
 
-    <!-- =========================================================
-         CONTENEDOR PÁGINA 2: INVITACIÓN DESPLAZABLE
-         ========================================================= -->
     <div id="pagina-dos" class="bloque-pagina-dos">
         <main id="pantalla-contenido" class="pantalla-contenido oculto">
 
-            <!-- PORTADA / DEDICATORIA INICIAL -->
             <section class="seccion dedicatoria-pareja animar-entrada">
                 <div class="encabezado-floral" aria-hidden="true">
                     <svg class="adorno-botanico" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +50,7 @@
                         <path d="M116 21C120 15 127 13 132 15C128 19 122 21 116 21Z" fill="#c88766" opacity="0.8"/>
                         <circle cx="90" cy="27" r="2.2" fill="#b25e3a"/>
                     </svg>
-                    <p class="etiqueta-fecha-top">INVITACION</p>
+                    <p class="etiqueta-fecha-top">NUESTRA BODA · 12 · 12 · 2026</p>
                 </div>
 
                 <p class="frase-superior">
@@ -77,14 +69,13 @@
 
                 <p class="aviso-boda">¡TE ESPERAMOS EN NUESTRA BODA!</p>
 
-                <h1 class="nombres-pareja-inv">Abad y Maria</h1>
-                <p class="monograma-pareja" aria-hidden="true">A <span>♥</span> M</p>
+                <h1 class="nombres-pareja-inv">Abad y Angel es</h1>
+                <p class="monograma-pareja" aria-hidden="true">A <span>♥</span> A</p>
 
                 <div class="marco-pareja">
                     <img src="img/pareja.png" alt="Abad y Maria" class="foto-pareja-inv">
                 </div>
 
-                <!-- REPRODUCTOR DE MÚSICA DEBAJO DE LA FOTO -->
                 <div class="reproductor-musica" aria-label="Control de música">
                     <button id="btn-audio-central" class="btn-audio-central" type="button" aria-label="Pausar o reproducir música">
                         <svg class="icono-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
@@ -98,14 +89,12 @@
                 </div>
                 <p class="etiqueta-musica">NUESTRA MÚSICA</p>
                 
-                <!-- SEPARADOR DECORATIVO -->
                 <div class="separador-musica" aria-hidden="true">
                     <span class="linea-sep"></span>
                     <span class="estrellas-sep">☆ ★ ☆</span>
                     <span class="linea-sep"></span>
                 </div>
 
-                <!-- SECCIÓN: BENDICIÓN DE LOS PADRES -->
                 <div class="bendicion-padres">
                     <p class="texto-bendicion">
                         Con la bendición de Dios y de nuestros padres:
@@ -120,7 +109,6 @@
                     </div>
                 </div>
 
-                <!-- SECCIÓN: CUENTA REGRESIVA -->
                 <div class="cuenta-regresiva">
                     <p class="dia-evento">SÁBADO</p>
                     <div class="fecha-evento">
@@ -149,32 +137,26 @@
                         </div>
                     </div>
                 </div>
-            </section> <!-- AQUI SE CIERRA CORRECTAMENTE LA SECCIÓN DEDICATORIA -->
+            </section> 
 
-            <!-- SEPARADOR ENTRE CUENTA REGRESIVA Y DÍA 1 -->
             <div class="separador-entre-secciones" aria-hidden="true">
                 <span class="linea-sep"></span>
                 <span class="estrellas-sep">☆ ★ ☆</span>
                 <span class="linea-sep"></span>
             </div>
 
-            <!-- SECCIÓN: DÍA 1 (TARJETA LARGA) -->
             <section class="seccion dia-evento-seccion revelar">
                 <div class="tarjeta-dia-larga">
                     
-                    <!-- Encabezado de la Tarjeta (Título y Fecha) -->
                     <div class="encabezado-tarjeta-dia">
                         <h2 class="titulo-dia">Día 1</h2>
                         <p class="subtitulo-dia">Sábado, 12 de Diciembre 2026</p>
                     </div>
 
-                    <!-- Contenedor de las dos sub-tarjetas -->
                     <div class="contenedor-sub-tarjetas">
                         
-                        <!-- Sub-tarjeta: Ceremonia -->
                         <div class="tarjeta-evento">
                             <div class="icono-tarjeta">
-                                <!-- Icono de Iglesia con Cruz -->
                                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#b25e3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M10 9h4M12 7v4M12 4v3M7 22V12l5-4 5 4v10"/>
                                     <path d="M5 22h14M9 22v-4h6v4"/>
@@ -187,10 +169,8 @@
                             </div>
                         </div>
 
-                        <!-- Sub-tarjeta: Recepción -->
                         <div class="tarjeta-evento">
                             <div class="icono-tarjeta">
-                                <!-- Icono de Copa de Brindis -->
                                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#b25e3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M8 22h8M12 22v-7M6 9h12v3a6 6 0 0 1-12 0V9z"/>
                                     <path d="M9 12l6 6M15 12l-6 6"/>
@@ -210,30 +190,24 @@
                 </div>
             </section>
 
-            <!-- SEPARADOR ENTRE DÍA 1 Y DÍA 2 -->
             <div class="separador-entre-secciones" aria-hidden="true">
                 <span class="linea-sep"></span>
                 <span class="estrellas-sep">☆ ★ ☆</span>
                 <span class="linea-sep"></span>
             </div>
 
-            <!-- SECCIÓN: DÍA 2 (TARJETA LARGA) -->
             <section class="seccion dia-evento-seccion revelar">
                 <div class="tarjeta-dia-larga">
                     
-                    <!-- Encabezado de la Tarjeta (Título y Fecha) -->
                     <div class="encabezado-tarjeta-dia">
                         <h2 class="titulo-dia">Día 2</h2>
                         <p class="subtitulo-dia">Domingo, 13 de Diciembre 2026</p>
                     </div>
 
-                    <!-- Contenedor de las sub-tarjetas -->
                     <div class="contenedor-sub-tarjetas">
                         
-                        <!-- Sub-tarjeta: Recepción -->
                         <div class="tarjeta-evento">
                             <div class="icono-tarjeta">
-                                <!-- Icono de Copa de Brindis (El mismo del Día 1) -->
                                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#b25e3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M8 22h8M12 22v-7M6 9h12v3a6 6 0 0 1-12 0V9z"/>
                                     <path d="M9 12l6 6M15 12l-6 6"/>
@@ -253,14 +227,12 @@
                 </div>
             </section>
 
-            <!-- SEPARADOR ENTRE DÍA 2 Y PADRINOS -->
             <div class="separador-entre-secciones" aria-hidden="true">
                 <span class="linea-sep"></span>
                 <span class="estrellas-sep">☆ ★ ☆</span>
                 <span class="linea-sep"></span>
             </div>
 
-            <!-- SECCIÓN: PADRINOS -->
             <section class="seccion padrinos-seccion revelar">
                 <div class="tarjeta-padrinos">
                     
@@ -269,7 +241,7 @@
                     <div class="grupo-padrinos">
                         <h3 class="subtitulo-padrinos">Padrinos Católicos</h3>
                         <p>P. Gustavo Rivero Montesinos</p>
-                        <p>Lic. Ana María</p>
+                        <p>Lic. Ana María Rivero Montesinos (Hermana)</p>
                     </div>
 
                     <div class="grupo-padrinos">
@@ -280,7 +252,7 @@
 
                     <div class="grupo-padrinos">
                         <h3 class="subtitulo-padrinos">Padrinos de Altar</h3>
-                        <p>Lic. José Guillén Bravo</p>
+                        <p>Lic. José Alfredo Guillén Bravo</p>
                         <p>Lic. Miguel Ángel Guillén Bravo</p>
                     </div>
 
@@ -298,10 +270,8 @@
                 </div>
             </section>
 
-            <!-- SECCIÓN RSVP (CONFIRMAR ASISTENCIA) -->
             <section class="seccion rsvp revelar" id="seccion-rsvp">
                 
-                <!-- Icono de Teléfono -->
                 <div class="icono-rsvp">
                     <svg viewBox="0 0 24 24" width="36" height="36" fill="#b25e3a">
                         <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
@@ -312,23 +282,19 @@
                 <p class="texto-rsvp">Verte ahí es muy valioso para nosotros, por eso te pedimos confirmar tu asistencia ingresando tu nombre y cuántas personas te acompañarán:</p>
 
                 <div class="formulario-rsvp">
-                    <!-- Campo de Nombre -->
                     <input type="text" id="nombre-invitado" class="input-rsvp" placeholder="Escribe tu Nombre y Apellido" required>
 
-                    <!-- Selector de Personas -->
                     <div class="select-wrapper">
                         <select id="cantidad-personas" class="input-rsvp select-rsvp">
                             <option value="" disabled selected>¿Cuántas personas asistirán? (Máx. 2)</option>
                             <option value="Solo yo (1 persona)">Solo yo (1 persona)</option>
                             <option value="Yo y mi acompañante (2 personas)">Yo y mi acompañante (2 personas)</option>
                         </select>
-                        <!-- Flechita del selector -->
                         <svg class="flecha-select" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#b25e3a" stroke-width="2">
                             <path d="M6 9l6 6 6-6"/>
                         </svg>
                     </div>
 
-                    <!-- Botón de WhatsApp (No es un <a> porque el JS armará el enlace) -->
                     <button id="btn-confirmar-wa" class="btn-whatsapp">
                         Confirmar por WhatsApp
                     </button>
