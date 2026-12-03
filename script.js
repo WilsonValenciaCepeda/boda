@@ -142,10 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
     controlAudio.iniciarEventos();
 
 
-
-    /* =========================================================
-       LÓGICA PÁGINA 1: EL SOBRE Y CONFETI
-       ========================================================= */
     const paginaUno = {
         btnAbrir: document.getElementById('btn-abrir'),
         pantallaSobre: document.getElementById('pantalla-sobre'),
@@ -245,9 +241,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    /* =========================================================
-       LÓGICA PÁGINA 2: CONTENIDO Y APARICIÓN AL DESPLAZAR
-       ========================================================= */
     const paginaDos = {
         pantallaContenido: document.getElementById('pantalla-contenido'),
         elementosRevelar: document.querySelectorAll('.revelar'),
@@ -292,13 +285,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-/* =====================================
-   CUENTA REGRESIVA DINÁMICA
-===================================== */
 
 function iniciarCuentaRegresiva() {
 
-    // Fecha del evento: 12 de diciembre de 2026 a las 17:00
     const fechaEvento = new Date(2026, 11, 12, 17, 0, 0).getTime();
 
     function actualizarContador() {
@@ -338,9 +327,6 @@ function iniciarCuentaRegresiva() {
 iniciarCuentaRegresiva();
 
 
-/* =====================================
-   LÓGICA PARA CONFIRMAR POR WHATSAPP
-===================================== */
 document.addEventListener('DOMContentLoaded', () => {
     const btnConfirmar = document.getElementById('btn-confirmar-wa');
     const inputNombre = document.getElementById('nombre-invitado');
@@ -350,23 +336,18 @@ document.addEventListener('DOMContentLoaded', () => {
         btnConfirmar.addEventListener('click', (e) => {
             e.preventDefault();
 
-            // 1. Obtener los valores
             const nombre = inputNombre.value.trim();
             const personas = selectPersonas.value;
 
-            // 2. Validar que no estén vacíos
             if (nombre === "" || personas === "") {
                 alert("Por favor, escribe tu nombre y selecciona cuántas personas asistirán.");
                 return;
             }
 
-            // 3. Armar el mensaje (con negritas y saltos de línea)
             const mensaje = `Hola Abad y Maria, Soy *${nombre}*. Muchas gracias por la invitacion, con mucha alegria confirmo mi asistencia a su boda este 12 de diciembre.\nAsistiremos ${personas}. Nos vemos ahi!`;
 
-            // 4. Tu número (con código de país, ej. 591 para Bolivia)
-            const telefono = "59171819046"; 
+            const telefono = "59172393051"; 
 
-            // 5. Crear enlace y abrir
             const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
             window.open(url, '_blank');
         });
