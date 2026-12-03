@@ -141,6 +141,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     controlAudio.iniciarEventos();
 
+    /*------------------------------------------------------------------------------------
+      MODO PRUEBA: true  = entra directo a la página 2 (sin sobre), para editar
+                   false = flujo normal (empieza con el sobre)
+      ¡Ponlo en false antes de publicar la invitación!
+    ------------------------------------------------------------------------------------*/
+    const MODO_PRUEBA_PAGINA_2 = true;
+
+    if (MODO_PRUEBA_PAGINA_2) {
+        document.body.classList.add('modo-edicion-pagina-dos');
+        document.body.classList.remove('bloqueado');
+        const pantallaSobreInit = document.getElementById('pantalla-sobre');
+        const pantallaContenidoInit = document.getElementById('pantalla-contenido');
+        if (pantallaSobreInit) pantallaSobreInit.style.display = 'none';
+        if (pantallaContenidoInit) {
+            pantallaContenidoInit.classList.remove('oculto');
+            pantallaContenidoInit.classList.add('visible');
+        }
+        controlAudio.forzarReproduccion(true);
+    } else {
+        controlAudio.forzarReproduccion();
+    }
+    /*-------------------------------------------------------------------------------------*/
+
     const paginaUno = {
         btnAbrir: document.getElementById('btn-abrir'),
         pantallaSobre: document.getElementById('pantalla-sobre'),
@@ -201,8 +224,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!this.contenedorConfeti || !this.btnAbrir) return;
 
             const esMovil = window.innerWidth <= 768;
-            const totalPrimeraRafaga = esMovil ? 42 : 105;
-            const totalSegundaRafaga = esMovil ? 18 : 45;
+            const totalPrimeraRafaga = esMovil ? 22 : 105;
+            const totalSegundaRafaga = esMovil ? 8 : 45;
 
             const rect = this.btnAbrir.getBoundingClientRect();
             const origenX = rect.left + rect.width / 2;
@@ -282,8 +305,13 @@ document.addEventListener('DOMContentLoaded', () => {
     paginaDos.iniciarObservadorScroll();
 });
 
+
+/* =====================================
+   CUENTA REGRESIVA
+===================================== */
 function iniciarCuentaRegresiva() {
 
+    // 12 de diciembre de 2026, 17:00 (el mes va de 0 a 11)
     const fechaEvento = new Date(2026, 11, 12, 17, 0, 0).getTime();
 
     function actualizarContador() {
@@ -316,6 +344,11 @@ function iniciarCuentaRegresiva() {
 
 iniciarCuentaRegresiva();
 
+
+/* =====================================
+   CONFIRMAR POR WHATSAPP (DOS NÚMEROS)
+   Los números están en el HTML, en data-telefono de cada botón
+===================================== */
 document.addEventListener('DOMContentLoaded', () => {
     const botones = document.querySelectorAll('.btn-whatsapp[data-telefono]');
     const inputNombre = document.getElementById('nombre-invitado');
