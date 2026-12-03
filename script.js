@@ -282,9 +282,6 @@ document.addEventListener('DOMContentLoaded', () => {
     paginaDos.iniciarObservadorScroll();
 });
 
-
-
-
 function iniciarCuentaRegresiva() {
 
     const fechaEvento = new Date(2026, 11, 12, 17, 0, 0).getTime();
@@ -303,15 +300,9 @@ function iniciarCuentaRegresiva() {
         }
 
         const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
-        const horas = Math.floor(
-            (diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-        );
-        const minutos = Math.floor(
-            (diferencia % (1000 * 60 * 60)) / (1000 * 60)
-        );
-        const segundos = Math.floor(
-            (diferencia % (1000 * 60)) / 1000
-        );
+        const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
 
         document.getElementById("dias").textContent = String(dias).padStart(2, "0");
         document.getElementById("horas").textContent = String(horas).padStart(2, "0");
@@ -325,14 +316,13 @@ function iniciarCuentaRegresiva() {
 
 iniciarCuentaRegresiva();
 
-
 document.addEventListener('DOMContentLoaded', () => {
-    const btnConfirmar = document.getElementById('btn-confirmar-wa');
+    const botones = document.querySelectorAll('.btn-whatsapp[data-telefono]');
     const inputNombre = document.getElementById('nombre-invitado');
     const selectPersonas = document.getElementById('cantidad-personas');
 
-    if (btnConfirmar) {
-        btnConfirmar.addEventListener('click', (e) => {
+    botones.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
             e.preventDefault();
 
             const nombre = inputNombre.value.trim();
@@ -343,13 +333,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const mensaje = `Hola Abad y Maria, Soy *${nombre}*. Muchas gracias por la invitacion, con mucha alegria confirmo mi asistencia a su boda este 12 de diciembre.\nAsistiremos ${personas}. Nos vemos ahi!`;
+            const mensaje = `Hola Abad y Angeles, Soy *${nombre}*. Muchas gracias por la invitacion, con mucha alegria confirmo mi asistencia a su boda este 12 de diciembre.\nAsistiremos ${personas}. Nos vemos ahi!`;
 
-            const telefono = "59172393051"; 
-            
-
-            const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            const url = `https://wa.me/${btn.dataset.telefono}?text=${encodeURIComponent(mensaje)}`;
             window.open(url, '_blank');
         });
-    }
+    });
 });
